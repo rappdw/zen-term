@@ -20,13 +20,14 @@ Two sides connected by Mosh:
 - `layouts/satori.kdl` — Zellij layout deployed to DGX by setup-remote.sh
 - `scripts/setup-local.sh` — MacBook: installs cmux + mosh, configures Ghostty
 - `scripts/push-terminfo.sh` — MacBook: pushes xterm-ghostty terminfo to a DGX host
+- `scripts/deploy-remote.sh` — MacBook: copies setup script + layout to DGX and runs it over SSH
 - `scripts/setup-remote.sh` — DGX: installs mosh + zellij, deploys layout and notification helpers
 
 ## Setup Flow
 
 1. `./scripts/setup-local.sh` on MacBook
 2. `./scripts/push-terminfo.sh <DGX_HOST>` from MacBook
-3. `./scripts/setup-remote.sh` on DGX
+3. `./scripts/deploy-remote.sh <DGX_HOST>` from MacBook
 4. Connect: `mosh <DGX_HOST> -- zellij --layout satori`
 
 ## Key Details

@@ -40,13 +40,13 @@ Exports the `xterm-ghostty` terminfo so the DGX recognises your terminal. Run th
 
 ### 3. Remote setup (DGX Spark)
 
-Clone this repo on the DGX (or copy the `scripts/` and `layouts/` directories), then:
+From your MacBook, deploy and run the remote setup over SSH:
 
 ```bash
-./scripts/setup-remote.sh
+./scripts/deploy-remote.sh <DGX_HOST>
 ```
 
-Installs `mosh` and `zellij`, deploys the Satori Zellij layout, and adds the `notify_cmux` helper and `claude-watch` alias to your shell rc.
+This copies the setup script and Zellij layout to the DGX, runs the install (mosh, zellij, notifications), and cleans up the temporary files.
 
 ### 4. Connect
 
@@ -70,6 +70,7 @@ layouts/satori.kdl       # Zellij layout file (deployed by setup-remote.sh)
 scripts/
   setup-local.sh         # MacBook: install cmux + mosh, configure Ghostty
   push-terminfo.sh       # MacBook: push xterm-ghostty terminfo to DGX
+  deploy-remote.sh       # MacBook: deploy and run remote setup over SSH
   setup-remote.sh        # DGX: install mosh + zellij, deploy layout + notifications
 ```
 
@@ -77,4 +78,4 @@ scripts/
 
 - **Zellij layout** — Edit `layouts/satori.kdl` to add panes, change split ratios, or swap commands.
 - **Notifications** — The `notify_cmux` shell function in your rc file can be called from any script: `notify_cmux "Title" "Body"`.
-- **Multiple DGX hosts** — Run `push-terminfo.sh` and `setup-remote.sh` on each host.
+- **Multiple DGX hosts** — Run `push-terminfo.sh` and `deploy-remote.sh` for each host.
