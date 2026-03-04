@@ -1,0 +1,21 @@
+// Satori workspace layout for Zellij.
+// Deploy to ~/.config/zellij/layouts/satori.kdl on the DGX.
+layout {
+    pane size=1 borderless=true {
+        plugin location="zellij:tab-bar"
+    }
+    pane split_direction="vertical" {
+        pane name="Claude Code" command="claude" {
+            args "code"
+        }
+        pane split_direction="horizontal" {
+            pane name="GPU Monitor" command="nvidia-smi" {
+                args "-l" "1"
+            }
+            pane name="Project Logs"
+        }
+    }
+    pane size=2 borderless=true {
+        plugin location="zellij:status-bar"
+    }
+}
