@@ -1,0 +1,20 @@
+// Satori Review layout — code review and validation.
+// Deploy to ~/.config/zellij/layouts/satori-review.kdl on the DGX.
+layout {
+    pane size=1 borderless=true {
+        plugin location="zellij:tab-bar"
+    }
+    pane split_direction="vertical" {
+        pane name="Claude Code" size="50%" command="claude" {
+            args "code"
+        }
+        pane split_direction="horizontal" {
+            pane name="Diff View" size="50%"
+            pane name="Tests" size="25%"
+            pane name="Logs" size="25%"
+        }
+    }
+    pane size=2 borderless=true {
+        plugin location="zellij:status-bar"
+    }
+}

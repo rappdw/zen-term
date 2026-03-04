@@ -1,0 +1,19 @@
+// Satori Research layout — discovery sessions and exploration.
+// Deploy to ~/.config/zellij/layouts/satori-research.kdl on the DGX.
+layout {
+    pane size=1 borderless=true {
+        plugin location="zellij:tab-bar"
+    }
+    pane split_direction="vertical" {
+        pane name="Claude Code" size="60%" command="claude" {
+            args "code"
+        }
+        pane split_direction="horizontal" {
+            pane name="Reference" size="60%"
+            pane name="Notes"
+        }
+    }
+    pane size=2 borderless=true {
+        plugin location="zellij:status-bar"
+    }
+}

@@ -20,7 +20,7 @@ echo "==> Deploying Satori remote setup to $DGX_HOST..."
 echo "--> Copying files to $DGX_HOST:$REMOTE_TMP..."
 ssh "$DGX_HOST" "mkdir -p $REMOTE_TMP/layouts $REMOTE_TMP/scripts"
 scp -q \
-  "$REPO_ROOT/layouts/satori.kdl" \
+  "$REPO_ROOT"/layouts/satori*.kdl \
   "$REPO_ROOT/scripts/setup-remote.sh" \
   "$DGX_HOST:$REMOTE_TMP/"
 
